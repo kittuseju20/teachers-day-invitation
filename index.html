@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond the Classroom | Teacher's Day</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,.75), transparent 28%),
+      radial-gradient(circle at 80% 80%, rgba(255,255,255,.5), transparent 30%),
+      linear-gradient(135deg, #ead9cc, #f7efe8 48%, #dfc7b9);
+    color: #18263a;
+  }
+
+  .scene {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px;
+    position: relative;
+  }
+
+  .scene::before,
+  .scene::after {
+    content: "✦";
+    position: fixed;
+    color: rgba(150, 104, 54, .25);
+    font-size: 26px;
+    pointer-events: none;
+  }
+
+  .scene::before { top: 9%; left: 8%; }
+  .scene::after { bottom: 10%; right: 9%; }
+
+  /* ---------- ENVELOPE ---------- */
+  .envelope-wrap {
+    width: min(88vw, 430px);
+    text-align: center;
+    transition: opacity .7s ease, transform .7s ease;
+    cursor: pointer;
+  }
+
+  .envelope-wrap.hide {
+    opacity: 0;
+    transform: translateY(25px) scale(.96);
+    pointer-events: none;
+  }
+
+  .hint {
+    margin-top: 20px;
+    color: #5d4a40;
+    font-size: 15px;
+    letter-spacing: .5px;
+  }
+
+  .envelope {
+    height: 275px;
+    position: relative;
+    filter: drop-shadow(0 18px 25px rgba(71, 47, 34, .22));
+  }
+
+  .back {
+    position: absolute;
+    inset: 20px 0 0;
+    background: #cfa79d;
+    border: 2px solid #b9897d;
+    border-radius: 5px;
+  }
+
+  .paper {
+    position: absolute;
+    width: 82%;
+    height: 220px;
+    left: 9%;
+    bottom: 17px;
+    background: #fffaf1;
+    border: 1px solid #d7c7b6;
+    box-shadow: 0 4px 10px rgba(0,0,0,.08);
+    transform: translateY(30px);
+    transition: transform 1s ease;
+    z-index: 2;
+  }
+
+  .paper::before {
+    content: "YOU ARE CORDIALLY INVITED";
+    display: block;
+    padding-top: 38px;
+    font-size: 13px;
+    letter-spacing: 1.4px;
+    color: #18263a;
+  }
+
+  .front-left, .front-right {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    z-index: 4;
+  }
+
+  .front-left {
+    left: 0;
+    border-top: 138px solid transparent;
+    border-right: 215px solid #c79b91;
+    border-bottom: 0 solid transparent;
+  }
+
+  .front-right {
+    right: 0;
+    border-top: 138px solid transparent;
+    border-left: 215px solid #c79b91;
+    border-bottom: 0 solid transparent;
+  }
+
+  .bottom-flap {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 145px;
+    background: #cfa79d;
+    clip-path: polygon(0 0, 50% 72%, 100% 0, 100% 100%, 0 100%);
+    z-index: 5;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+  }
+
+  .seal {
+    position: absolute;
+    z-index: 7;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    width: 67px;
+    height: 67px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f5d98b, #b87927);
+    border: 4px solid #a96e23;
+    box-shadow: 0 6px 12px rgba(76, 45, 15, .28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 32px;
+  }
+
+  /* ---------- LETTER ---------- */
+  .letter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 25px 14px;
+    opacity: 0;
+    pointer-events: none;
+    overflow-y: auto;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+
+  .letter.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .card {
+    width: min(94vw, 650px);
+    margin: auto;
+    padding: 38px 30px 34px;
+    position: relative;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(183,139,74,.08), transparent 20%),
+      #fffaf1;
+    border: 1.5px solid #bd8b42;
+    box-shadow: 0 20px 50px rgba(71, 47, 34, .22);
+    border-radius: 5px;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(189,139,66,.35);
+    pointer-events: none;
+  }
+
+  .ornament {
+    text-align: center;
+    color: #ad7930;
+    font-size: 25px;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+  }
+
+  h1 {
+    margin: 0;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(24px, 5.7vw, 40px);
+    font-weight: 800;
+    letter-spacing: .8px;
+    line-height: 1.15;
+    color: #17263b;
+  }
+
+  .title {
+    margin: 18px 0 5px;
+    text-align: center;
+    font-size: clamp(28px, 7vw, 43px);
+    font-style: italic;
+    color: #9a6929;
+    line-height: 1.15;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(15px, 3.8vw, 20px);
+    margin: 10px 0 22px;
+    line-height: 1.45;
+  }
+
+  .divider {
+    text-align: center;
+    color: #b27a32;
+    margin: 12px 0 20px;
+    letter-spacing: 8px;
+  }
+
+  .greeting {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(20px, 4.8vw, 27px);
+    font-weight: 700;
+    margin: 0 0 14px;
+  }
+
+  .message {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(15px, 3.9vw, 19px);
+    line-height: 1.65;
+    margin: 0 auto;
+    max-width: 560px;
+  }
+
+  .special {
+    margin: 24px auto 18px;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(17px, 4.2vw, 21px);
+    font-weight: 700;
+    font-style: italic;
+    color: #805823;
+    line-height: 1.45;
+    max-width: 530px;
+  }
+
+  .details {
+    width: min(100%, 430px);
+    margin: 22px auto;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(16px, 4vw, 19px);
+    line-height: 2;
+  }
+
+  .detail {
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .label {
+    font-weight: 700;
+  }
+
+  .closing {
+    text-align: center;
+    margin-top: 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(16px, 4vw, 19px);
+  }
+
+  .students {
+    text-align: center;
+    margin-top: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(19px, 4.8vw, 24px);
+    font-weight: 800;
+  }
+
+  .tiny-heart {
+    color: #a66d2a;
+    font-size: 25px;
+  }
+
+  @media (max-width: 430px) {
+    .card { padding: 30px 19px 28px; }
+    .details { font-size: 15px; }
+    .detail { grid-template-columns: 75px 1fr; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <!-- ENVELOPE SCREEN -->
+  <div class="envelope-wrap" id="envelopeWrap" onclick="openInvitation()">
+    <div class="envelope">
+      <div class="back"></div>
+
+      <div class="paper"></div>
+
+      <div class="front-left"></div>
+      <div class="front-right"></div>
+      <div class="bottom-flap"></div>
+
+      <div class="seal">♥</div>
+    </div>
+
+    <div class="hint">Tap the envelope to open your invitation ♡</div>
+  </div>
+
+  <!-- INVITATION LETTER -->
+  <div class="letter" id="letter">
+    <div class="card">
+
+      <div class="ornament">❦ ✦ ❦</div>
+
+      <h1>YOU ARE CORDIALLY INVITED!</h1>
+
+      <div class="title">Beyond the Classroom...</div>
+
+      <div class="subtitle">
+        ~Celebrating the Architects of Our Future.
+      </div>
+
+      <div class="divider">— ♥ —</div>
+
+      <div class="greeting">Dear Teachers,</div>
+
+      <p class="message">
+        With heartfelt gratitude for your guidance,<br>
+        wisdom, and unwavering support,<br>
+        we invite you to join us as<br>
+        we celebrate you — the mentors who inspire,<br>
+        guide, and shape our future.
+      </p>
+
+      <div class="divider">— ♥ —</div>
+
+      <div class="special">
+        Your presence will make this celebration truly special.
+      </div>
+
+      <div class="details">
+        <div class="detail">
+          <span class="label">Date:</span>
+          <span>05/09/2026</span>
+        </div>
+
+        <div class="detail">
+          <span class="label">Time:</span>
+          <span></span>
+        </div>
+
+        <div class="detail">
+          <span class="label">Venue:</span>
+          <span>School Auditorium(Prabhat Academy)</span>
+        </div>
+      </div>
+
+      <div class="divider">— ♥ —</div>
+
+      <div class="closing">With heartfelt gratitude,</div>
+
+      <div class="students">
+        ~Your Students<span class="tiny-heart">♡</span>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function openInvitation() {
+    const envelope = document.getElementById("envelopeWrap");
+    const letter = document.getElementById("letter");
+
+    envelope.classList.add("hide");
+
+    setTimeout(() => {
+      letter.classList.add("show");
+    }, 550);
+  }
+</script>
+
+</body>
+  </html>
